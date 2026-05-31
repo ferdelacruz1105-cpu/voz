@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LetraVoz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container">
+
+    
+    <div id="pantallaInicio">
+
+      <header class="site-header">
+        <div class="header-line"></div>
+        <div class="header-meta">
+          <span class="header-tag">RECOLECCION DE AUDIO</span>
+          <span class="header-version"></span>
+        </div>
+        <h1 class="site-title">
+          <span class="title-line-1">Letra</span>
+          <span class="title-line-2"><em>Voz</em></span>
+        </h1>
+        <p class="site-desc">Inteligencia de audio que escucha una letra y despliega nombres con esa inicial — en tiempo real.</p>
+        <div class="header-line"></div>
+      </header>
+
+      <div class="start-section">
+        <div class="mic-sculpture">
+          <div class="mic-outer-ring"></div>
+          <div class="mic-mid-ring"></div>
+          <div class="mic-inner">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="10" y="2" width="12" height="18" rx="6" fill="currentColor"/>
+              <path d="M5 16c0 6.075 4.925 11 11 11s11-4.925 11-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <line x1="16" y1="27" x2="16" y2="31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="11" y1="31" x2="21" y2="31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="start-features">
+          <div class="feature-item">
+            <span class="feature-num">01</span>
+            <span class="feature-txt">Modelo cargado automáticamente</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-num">02</span>
+            <span class="feature-txt">Detección continua en tiempo real</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-num">03</span>
+            <span class="feature-txt">Nombres desplegados al instante</span>
+          </div>
+        </div>
+
+        <button class="btn-start" id="btnIniciar" onclick="iniciar()">
+          <span class="btn-label" id="btnTexto">Iniciar</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <p class="start-status" id="loadingMsg"></p>
+      </div>
+
+    </div>
+
+
+    <div id="appSection" class="section-hidden">
+
+      
+      <nav class="app-nav">
+        <span class="nav-brand">LetraVoz</span>
+        <div class="nav-center">
+          <span class="nav-dot" id="statusDot"></span>
+          <span class="nav-status" id="statusText">Escuchando</span>
+        </div>
+        <button class="nav-stop" onclick="detener()">Detener</button>
+      </nav>
+
+      
+      <div class="wave-strip">
+        <div class="wave-bars" id="waveform">
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          <div class="wb"></div><div class="wb"></div>
+        </div>
+        <div class="wave-conf">
+          <div class="wave-conf-bar" id="confFill"></div>
+        </div>
+      </div>
+
+      
+      <div class="letra-hero">
+        <div class="letra-glow" id="letraGlow"></div>
+        <div class="letra-char" id="letraDisplay">—</div>
+        <div class="letra-pct" id="pctLabel">0%</div>
+      </div>
+
+      
+      <div class="chips-row" id="predsRow"></div>
+
+      
+      <div class="nombres-area">
+        <div class="nombres-meta">
+          <span class="nombres-label" id="nombresTitle">Di una letra</span>
+          <span class="nombres-badge" id="nombresCount"></span>
+        </div>
+        <div class="nombres-grid" id="nombresGrid"></div>
+      </div>
+
+      
+      <div class="hist-area">
+        <span class="hist-label">Historial</span>
+        <div class="hist-row" id="historyTrack">
+          <div class="hist-item">—</div><div class="hist-item">—</div>
+          <div class="hist-item">—</div><div class="hist-item">—</div>
+          <div class="hist-item">—</div><div class="hist-item">—</div>
+          <div class="hist-item">—</div><div class="hist-item">—</div>
+          <div class="hist-item">—</div><div class="hist-item">—</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <audio id="bgMusic" loop>
+    <source src="audio/musica.mp3" type="audio/mpeg">
+</audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
